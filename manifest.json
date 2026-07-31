@@ -1,0 +1,9 @@
+{
+  "pack": "RealLife Shader",
+  "version": "1.0.0",
+  "file": "shader.bin",
+  "size": 4407617,
+  "sha256": "441dba866ddbdf750c75054b6c30655f920f7f859b0e923b8dfbb598a2b0ee42",
+  "min_mc": "1.20.4",
+  "max_mc": "1.21.1"
+}

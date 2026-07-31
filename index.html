@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RealLife Shader — CDN</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0d1117; color: #e6edf3; margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 32px 40px; max-width: 520px; width: 90%; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .sub { color: #8b949e; margin: 0 0 20px; font-size: 14px; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0;
+      border-top: 1px solid #21262d; font-size: 14px; }
+    .row span:first-child { color: #8b949e; }
+    .ok { color: #3fb950; } .err { color: #f85149; }
+    .hidden { display: none; }
+    footer { margin-top: 20px; font-size: 12px; color: #484f58; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>RealLife Shader</h1>
+    <p class="sub">Servidor de distribuição estático (GitHub Pages)</p>
+    <div id="status">Verificando arquivos...</div>
+    <footer>Este site não armazena senhas. A autenticação ocorre em memória dentro do mod do cliente.</footer>
+  </div>
+  <script>
+    const status = document.getElementById("status");
+    async function check(name, ok) {
+      const row = document.createElement("div");
+      row.className = "row";
+      const label = document.createElement("span");
+      label.textContent = name;
+      const val = document.createElement("span");
+      val.textContent = ok ? "OK" : "FALTANDO";
+      val.className = ok ? "ok" : "err";
+      row.append(label, val);
+      status.append(row);
+      return ok;
+    }
+    (async () => {
+      const res = await Promise.all([
+        fetch("manifest.json").then(r => r.ok).catch(() => false),
+        fetch("users.json").then(r => r.ok).catch(() => false),
+        fetch("shader.bin").then(r => r.ok).catch(() => false),
+      ]);
+      await check("manifest.json", res[0]);
+      await check("users.json", res[1]);
+      await check("shader.bin", res[2]);
+    })();
+  </script>
+</body>
+</html>
